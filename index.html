@@ -38,23 +38,24 @@
 <div class="stage" id="stage">
 <div class="spots" aria-hidden="true"><div class="spot" style="--g:#8fb0d9"></div><div class="spot" style="--g:#e5483d"></div><div class="spot" style="--g:#4a7bea"></div><div class="spot" style="--g:#f0a24a"></div><div class="spot" style="--g:#f1d7a0"></div><div class="spot" style="--g:#4fa6ff"></div></div>
 <div class="car" role="region" aria-roledescription="carrusel" aria-label="Seguros disponibles"><ul class="track" id="track" tabindex="0">
-<li class="slide" style="--g:#8fb0d9"><button type="button" class="pic" aria-label="Ver Auto"><img src="assets/img/auto.webp" alt="Seguro de auto" width="800" height="600" draggable="false"><h3>Auto</h3></button></li>
-<li class="slide" style="--g:#e5483d"><button type="button" class="pic" aria-label="Ver Moto"><img src="assets/img/moto.webp" alt="Seguro de moto" width="800" height="600" draggable="false"><h3>Moto</h3></button></li>
-<li class="slide" style="--g:#4a7bea"><button type="button" class="pic" aria-label="Ver Hogar"><img src="assets/img/hogar.webp" alt="Seguro de hogar" width="800" height="600" draggable="false"><h3>Hogar</h3></button></li>
-<li class="slide" style="--g:#f0a24a"><button type="button" class="pic" aria-label="Ver Comercio"><img src="assets/img/comercio.webp" alt="Seguro de comercio" width="800" height="600" draggable="false"><h3>Comercio</h3></button></li>
-<li class="slide" style="--g:#f1d7a0"><button type="button" class="pic" aria-label="Ver Mascotas"><img src="assets/img/mascotas.webp" alt="Seguro de mascotas" width="800" height="600" draggable="false"><h3>Mascotas</h3></button></li>
-<li class="slide" style="--g:#4fa6ff"><button type="button" class="pic" aria-label="Ver Accidentes personales"><img src="assets/img/accidentes-personales.webp" alt="Seguro de accidentes personales" width="800" height="600" draggable="false"><h3>Accidentes personales</h3></button></li>
+<li class="slide" style="--g:#8fb0d9"><button type="button" class="pic" aria-label="Ver Auto"><h3>Auto</h3><p class="uso"><span>* Uso Particular</span><span>* Uso Aplicaciones</span></p><img src="assets/img/auto.webp" alt="Seguro de auto" width="800" height="600" draggable="false"><ul><li>Cobertura todo riesgo</li><li>Cobertura terceros completos</li><li>Cobertura básica RC</li><li>Con o sin franquicia</li><li>Y más…</li></ul></button></li>
+<li class="slide" style="--g:#e5483d"><button type="button" class="pic" aria-label="Ver Moto"><h3>Moto</h3><p class="uso"><span>* Uso Particular</span><span>* Uso Delivery</span></p><img src="assets/img/moto.webp" alt="Seguro de moto" width="800" height="600" draggable="false"><ul><li>Cobertura todo riesgo</li><li>Cobertura terceros completos</li><li>Cobertura básica RC</li><li>Con o sin franquicia</li><li>Y más…</li></ul></button></li>
+<li class="slide" style="--g:#4a7bea"><button type="button" class="pic" aria-label="Ver Hogar"><h3>Hogar</h3><p class="uso ph" aria-hidden="true">&nbsp;</p><img src="assets/img/hogar.webp" alt="Seguro de hogar" width="800" height="600" draggable="false"><ul><li>Incendio</li><li>Robo</li><li>Hurto</li><li>Cristales</li><li>Granizo</li><li>Electrodomésticos</li><li>Y más…</li></ul></button></li>
+<li class="slide" style="--g:#f0a24a"><button type="button" class="pic" aria-label="Ver Comercio"><h3>Comercio</h3><p class="uso ph" aria-hidden="true">&nbsp;</p><img src="assets/img/comercio.webp" alt="Seguro de comercio" width="800" height="600" draggable="false"><ul><li>Incendio</li><li>Robo</li><li>Cristales</li><li>Responsabilidad Civil</li><li>Y más…</li></ul></button></li>
+<li class="slide" style="--g:#f1d7a0"><button type="button" class="pic" aria-label="Ver Mascotas"><h3>Mascotas</h3><p class="uso ph" aria-hidden="true">&nbsp;</p><img src="assets/img/mascotas.webp" alt="Seguro de mascotas" width="800" height="600" draggable="false"><ul><li>Consultas veterinarias</li><li>Accidentes</li><li>Medicamentos</li><li>Responsabilidad Civil</li><li>Y más…</li></ul></button></li>
+<li class="slide" style="--g:#4fa6ff"><button type="button" class="pic" aria-label="Ver Accidentes personales"><h3>Accidentes personales</h3><p class="uso ph" aria-hidden="true">&nbsp;</p><img src="assets/img/accidentes-personales.webp" alt="Seguro de accidentes personales" width="800" height="600" draggable="false"><ul><li>Plan 24 hs</li><li>Plan Laboral e In Itinere</li><li>Atención médica</li><li>Atención farmacéutica</li><li>Y más…</li></ul></button></li>
 </ul></div>
-<div class="ctl"><button type="button" class="ar" id="prev" aria-label="Seguro anterior">‹</button><div class="dots" id="dots"></div><button type="button" class="ar" id="next" aria-label="Seguro siguiente">›</button></div>
-<p class="hint">Deslizá o usá las flechas para ver más seguros</p>
+<div class="ctl"><button type="button" class="ar" id="prev" aria-label="Seguro anterior">‹</button><div class="dots" id="dots"></div><button type="button" class="ar" id="next" aria-label="Seguro siguiente">›</button><button type="button" class="ar pl" id="play" aria-label="Pausar avance automático">❚❚</button></div>
 <div class="details" id="details">
-<div class="dt"><h3>Auto</h3><ul class="one"><li>Uso particular</li><li>Uso de aplicación</li></ul><div><a class="btn g s" href="#cotizar" data-t="Auto">Cotizar mi auto</a></div></div>
-<div class="dt"><h3>Moto</h3><ul class="one"><li>Uso particular</li><li>Uso delivery</li></ul><div><a class="btn g s" href="#cotizar" data-t="Moto">Cotizar mi moto</a></div></div>
-<div class="dt"><h3>Hogar</h3><ul class=""><li>Incendio</li><li>Robo</li><li>Cristales</li><li>Granizo</li><li>Electrodomésticos</li></ul><div><a class="btn g s" href="#cotizar" data-t="Hogar">Cotizar mi hogar</a></div></div>
-<div class="dt"><h3>Comercio</h3><ul class=""><li>Incendio</li><li>Robo</li><li>Cristales</li><li>Responsabilidad Civil</li><li>y más…</li></ul><div><a class="btn g s" href="#cotizar" data-t="Comercio">Cotizar mi comercio</a></div></div>
-<div class="dt"><h3>Mascotas</h3><ul class=""><li>Consultas veterinarias</li><li>Accidentes</li><li>Medicamentos</li><li>Responsabilidad Civil</li><li>y más…</li></ul><div><a class="btn g s" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20para%20mi%20mascota" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>
-<div class="dt"><h3>Accidentes personales</h3><ul class="one"><li>Plan 24 hs</li><li>Plan Laboral e In Itinere</li><li>Atención médica, farmacéutica y más…</li></ul><div><a class="btn g s" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20de%20accidentes%20personales" target="_blank" rel="noopener">Consultar por WhatsApp</a></div></div>
-</div></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Auto">Cotizar mi auto</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Moto">Cotizar mi moto</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Hogar">Cotizar mi hogar</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Comercio">Cotizar mi comercio</a></div>
+<div class="dt"><a class="btn g" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20para%20mi%20mascota" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+<div class="dt"><a class="btn g" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20de%20accidentes%20personales" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+</div>
+<p class="hint">Se mueve solo. Deslizá o usá las flechas para ver más seguros</p>
+</div>
 <div class="more"><h3>…y muchos más</h3><p>¿Buscás otro tipo de seguro? Consultame sin compromiso y armamos la cobertura que necesitás.</p><p style="margin-top:16px"><a class="btn o s" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20consultar%20por%20otro%20seguro" target="_blank" rel="noopener">Consultar por WhatsApp</a></p></div>
 </div></section>
 
