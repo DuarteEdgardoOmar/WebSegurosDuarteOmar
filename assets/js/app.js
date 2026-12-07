@@ -37,8 +37,8 @@ var st=document.getElementById('stage'),sl=[].slice.call(tr.children),n=sl.lengt
 cur=0,dx=0,drag=false,moved=false,sx=0,cw=250,step=278,prev=sl.map(function(_,i){return i}),
 playing=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),hover=false,seen=true,timer=null,DELAY=4500;
 function off(i){var o=((i-cur)%n+n)%n;return o>n/2?o-n:o}
-function size(){var W=tr.clientWidth,sm=W<640;cw=sm?W*.60:Math.min(250,W*.26);step=sm?cw*.68:cw+28;
-  st.style.setProperty('--cw',cw+'px');st.classList.toggle('nar',cw<230);
+function size(){var W=tr.clientWidth,sm=W<640;cw=sm?W*.60:Math.min(300,W*.31);step=sm?cw*.68:cw+26;
+  st.style.setProperty('--cw',cw+'px');st.classList.toggle('nar',cw<250);
   sl.forEach(function(s){s.style.height=''});var m=Math.max.apply(null,sl.map(function(s){return s.offsetHeight}));
   sl.forEach(function(s){s.style.height=m+'px'});
   tr.style.height=Math.round(m+74)+'px';sp.forEach(function(x){x.style.height=Math.round(m*1.5)+'px'})}
