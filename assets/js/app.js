@@ -3,7 +3,7 @@ var f=document.getElementById('qf'),ok=document.getElementById('ok'),wa=document
 function setTab(t){
   tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});
   f.querySelectorAll('.grp').forEach(function(g){
-    var on=g.dataset.for.split(' ').indexOf(t)>-1; g.hidden=!on;
+    var on=g.dataset.for.split('|').indexOf(t)>-1; g.hidden=!on;
     g.querySelectorAll('input,select,textarea').forEach(function(e){e.disabled=!on});
   });
   document.getElementById('seg').value=t;
@@ -80,4 +80,13 @@ window.addEventListener('resize',init);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);
 window.addEventListener('load',init);
 restart();
+})();
+(function(){
+var d=document.getElementById('cot');if(!d)return;
+function open(){if(d.showModal)d.showModal();else d.setAttribute('open','');document.body.style.overflow='hidden'}
+function close(){if(d.close)d.close();else d.removeAttribute('open');document.body.style.overflow=''}
+[].forEach.call(document.querySelectorAll('[data-open="cot"]'),function(b){b.addEventListener('click',open)});
+[].forEach.call(d.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',close)});
+d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
+d.addEventListener('close',function(){document.body.style.overflow=''});
 })();

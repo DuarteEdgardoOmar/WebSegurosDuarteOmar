@@ -10,13 +10,14 @@
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
-<header><div class="w">
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header><div class="w"><div class="hb">
 <a class="brand" href="#top"><img src="assets/img/emblema.webp" alt=""><span class="bt"><b>Edgardo Omar Duarte</b><small>Asesor de Seguros · M.N. 110249 SSN</small></span></a>
 <a class="btn g s" href="#cotizar">Solicitar cotización</a>
-</div></header>
+</div></div></header>
 
 <main id="top">
-<div class="hero"><div class="w">
+<div class="hero"><div class="w"><div class="panel">
 <h1>Asegurá lo que más querés, a tu medida</h1>
 <p>Soy asesor de seguros: cotizo tu auto, moto, hogar y más en compañías de primera línea del mercado, y te envío las diferentes cotizaciones dentro de las 24 hs.</p>
 <div class="cta">
@@ -24,13 +25,13 @@
 <a class="btn o" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro" target="_blank" rel="noopener">Escribime por WhatsApp</a>
 </div>
 <div class="sn">Edgardo Omar Duarte · Asesor de Seguros · M.N. 110249 SSN</div>
-</div></div>
+</div></div></div>
 
-<div class="trust">
-<div><b>Compañías de primera línea</b><span>Comparo opciones en las principales aseguradoras del mercado.</span></div>
-<div><b>Cotizaciones en 24 hs</b><span>Recibís las distintas propuestas dentro de las 24 horas.</span></div>
-<div><b>Asesoramiento personalizado</b><span>Te ayudo a elegir la cobertura que realmente necesitás.</span></div>
-</div>
+<div class="w"><div class="trust">
+<div class="gl"><b>Compañías de primera línea</b><span>Comparo opciones en las principales aseguradoras del mercado.</span></div>
+<div class="gl"><b>Cotizaciones en 24 hs</b><span>Recibís las distintas propuestas dentro de las 24 horas.</span></div>
+<div class="gl"><b>Asesoramiento personalizado</b><span>Te ayudo a elegir la cobertura que realmente necesitás.</span></div>
+</div></div>
 
 <section id="productos"><div class="w">
 <h2>Seguros para cada parte de tu vida</h2>
@@ -47,12 +48,12 @@
 </ul></div>
 <div class="ctl"><button type="button" class="ar" id="prev" aria-label="Seguro anterior">‹</button><div class="dots" id="dots"></div><button type="button" class="ar" id="next" aria-label="Seguro siguiente">›</button><button type="button" class="ar pl" id="play" aria-label="Pausar avance automático">❚❚</button></div>
 <div class="details" id="details">
-<div class="dt"><a class="btn g" href="#cotizar" data-t="Auto">Cotizar mi auto</a></div>
-<div class="dt"><a class="btn g" href="#cotizar" data-t="Moto">Cotizar mi moto</a></div>
-<div class="dt"><a class="btn g" href="#cotizar" data-t="Hogar">Cotizar mi hogar</a></div>
-<div class="dt"><a class="btn g" href="#cotizar" data-t="Comercio">Cotizar mi comercio</a></div>
-<div class="dt"><a class="btn g" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20para%20mi%20mascota" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
-<div class="dt"><a class="btn g" href="https://wa.me/5491171158069?text=Hola%20Omar%2C%20quiero%20cotizar%20un%20seguro%20de%20accidentes%20personales" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+<div class="dt"><button type="button" class="btn o" data-open="cot">Cotizar On-line</button><a class="btn g" href="#cotizar" data-t="Auto">Solicitar Cotización</a></div>
+<div class="dt"><button type="button" class="btn o" data-open="cot">Cotizar On-line</button><a class="btn g" href="#cotizar" data-t="Moto">Solicitar Cotización</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Hogar">Solicitar Cotización</a></div>
+<div class="dt"><button type="button" class="btn o" data-open="cot">Cotizar On-line</button><a class="btn g" href="#cotizar" data-t="Comercio">Solicitar Cotización</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Mascotas">Solicitar Cotización</a></div>
+<div class="dt"><a class="btn g" href="#cotizar" data-t="Accidentes personales">Solicitar Cotización</a></div>
 </div>
 <p class="hint">Se mueve solo. Deslizá o usá las flechas para ver más seguros</p>
 </div>
@@ -69,33 +70,42 @@
 </ol>
 </div></section>
 
-<section id="cotizar"><div class="w">
+<section id="cotizar"><div class="w"><div class="panel">
 <h2>Solicitar cotización</h2>
 <p class="lead">Elegí qué querés asegurar y completá los datos básicos. Te respondo con las cotizaciones dentro de las 24 hs.</p>
-<div class="tabs" role="group" aria-label="Tipo de seguro"><button type="button" data-t="Auto" aria-pressed="true">Auto</button><button type="button" data-t="Moto" aria-pressed="false">Moto</button><button type="button" data-t="Hogar" aria-pressed="false">Hogar</button><button type="button" data-t="Comercio" aria-pressed="false">Comercio</button></div>
+<div class="tabs" role="group" aria-label="Tipo de seguro"><button type="button" data-t="Auto" aria-pressed="true">Auto</button><button type="button" data-t="Moto" aria-pressed="false">Moto</button><button type="button" data-t="Hogar" aria-pressed="false">Hogar</button><button type="button" data-t="Comercio" aria-pressed="false">Comercio</button><button type="button" data-t="Mascotas" aria-pressed="false">Mascotas</button><button type="button" data-t="Accidentes personales" aria-pressed="false">Accidentes personales</button></div>
 <form id="qf" action="https://formsubmit.co/oduarte.pas@gmail.com" method="POST" target="mailFrame">
 <input type="hidden" name="_subject" id="subj" value="Nueva solicitud de cotización (web)">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="hidden" name="Seguro" id="seg" value="Auto">
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="grp" data-for="Auto Moto">
+<div class="grp" data-for="Auto|Moto">
 <div class="f"><label for="marca">Marca</label><input id="marca" name="Marca" required placeholder="Ej: Fiat"></div>
 <div class="f"><label for="modelo">Modelo</label><input id="modelo" name="Modelo" required placeholder="Ej: Cronos 1.3"></div>
 <div class="f"><label for="anio">Año</label><input id="anio" name="Año" type="number" min="1980" max="2027" required placeholder="2022"></div>
 <div class="f"><label for="uso">Uso</label><select id="uso" name="Uso" required><option>Particular</option><option>Comercial</option><option>Aplicación / Delivery</option></select></div>
-<div class="f full"><label for="cob">Tipo de cobertura</label><select id="cob" name="Cobertura" required><option>Responsabilidad Civil</option><option>Terceros completo</option><option>Todo riesgo con franquicia</option><option>Todo riesgo sin franquicia</option><option>No sé, necesito asesoramiento</option></select></div>
+<div class="f full"><label for="cob">Tipo de cobertura</label><select id="cob" name="Cobertura" required><option>Responsabilidad Civil</option><option>Cobertura Básica</option><option>Terceros Completos</option><option>Todo Riesgo</option><option>No sé, necesito asesoramiento</option></select></div>
 </div>
 <div class="grp" data-for="Hogar" hidden>
 <div class="f"><label for="vivienda">Tipo de vivienda</label><select id="vivienda" name="Vivienda" required><option>Casa particular</option><option>Departamento</option><option>Barrio cerrado</option></select></div>
 <div class="f"><label for="cond">Condición</label><select id="cond" name="Condición" required><option>Propietario</option><option>Inquilino</option></select></div>
 <div class="f full"><label for="locH">Localidad</label><input id="locH" name="Localidad" required placeholder="Ej: Pilar"></div>
-<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="Incendio edificio y contenido"> Incendio edificio y contenido</label><label class="ck"><input type="checkbox" class="cv" value="Robo contenido"> Robo contenido</label><label class="ck"><input type="checkbox" class="cv" value="Responsabilidad civil"> Responsabilidad civil</label><label class="ck"><input type="checkbox" class="cv" value="Cobertura completa"> Cobertura completa</label><label class="ck"><input type="checkbox" class="cv" value="Cobertura básica"> Cobertura básica</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
+<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="Incendio"> Incendio</label><label class="ck"><input type="checkbox" class="cv" value="Robo - Hurto"> Robo - Hurto</label><label class="ck"><input type="checkbox" class="cv" value="Cristales"> Cristales</label><label class="ck"><input type="checkbox" class="cv" value="Responsabilidad Civil"> Responsabilidad Civil</label><label class="ck"><input type="checkbox" class="cv" value="Electrodomésticos"> Electrodomésticos</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
 </div>
 <div class="grp" data-for="Comercio" hidden>
 <div class="f"><label for="rubro">Tipo de comercio</label><input id="rubro" name="Rubro" required placeholder="Ej: ferretería, panadería"></div>
 <div class="f"><label for="zona">Zona / Localidad</label><input id="zona" name="Zona" required placeholder="Ej: Pilar centro"></div>
-<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="Incendio edificio y contenido"> Incendio edificio y contenido</label><label class="ck"><input type="checkbox" class="cv" value="Robo"> Robo</label><label class="ck"><input type="checkbox" class="cv" value="Cristales"> Cristales</label><label class="ck"><input type="checkbox" class="cv" value="Valores"> Valores</label><label class="ck"><input type="checkbox" class="cv" value="Responsabilidad civil"> Responsabilidad civil</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
+<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="Incendio"> Incendio</label><label class="ck"><input type="checkbox" class="cv" value="Robo - Hurto"> Robo - Hurto</label><label class="ck"><input type="checkbox" class="cv" value="Cristales"> Cristales</label><label class="ck"><input type="checkbox" class="cv" value="Responsabilidad Civil"> Responsabilidad Civil</label><label class="ck"><input type="checkbox" class="cv" value="Equipos Electrónicos"> Equipos Electrónicos</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
+</div>
+<div class="grp" data-for="Mascotas" hidden>
+<div class="f"><label for="mtipo">Tipo de mascota</label><select id="mtipo" name="Mascota" required><option>Perro</option><option>Gato</option><option>Otra</option></select></div>
+<div class="f"><label for="mraza">Raza y edad</label><input id="mraza" name="Raza y edad" required placeholder="Ej: Labrador, 2 años"></div>
+<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="Consultas veterinarias"> Consultas veterinarias</label><label class="ck"><input type="checkbox" class="cv" value="Accidentes"> Accidentes</label><label class="ck"><input type="checkbox" class="cv" value="Medicamentos"> Medicamentos</label><label class="ck"><input type="checkbox" class="cv" value="Responsabilidad Civil"> Responsabilidad Civil</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
+</div>
+<div class="grp" data-for="Accidentes personales" hidden>
+<div class="f full"><label for="act">Actividad o profesión</label><input id="act" name="Actividad" required placeholder="Ej: empleado administrativo, técnico en altura"></div>
+<fieldset class="f full" data-cov><legend>Cobertura que querés (podés marcar varias)</legend><div class="cks"><label class="ck"><input type="checkbox" class="cv" value="24 horas"> 24 horas</label><label class="ck"><input type="checkbox" class="cv" value="Laboral"> Laboral</label><label class="ck"><input type="checkbox" class="cv" value="In Itinere"> In Itinere</label><label class="ck"><input type="checkbox" class="cv" value="Deportiva Amateur"> Deportiva Amateur</label><label class="ck"><input type="checkbox" class="cv" value="Atención Médica"> Atención Médica</label><label class="ck"><input type="checkbox" class="cv" value="Atención Farmacéutica"> Atención Farmacéutica</label><label class="ck"><input type="checkbox" class="cv" value="No sé, necesito asesoramiento"> No sé, necesito asesoramiento</label></div><input type="hidden" name="Cobertura"></fieldset>
 </div>
 <div class="f"><label for="nombre">Nombre y apellido</label><input id="nombre" name="Nombre" required autocomplete="name"></div>
 <div class="f"><label for="tel">Teléfono / WhatsApp</label><input id="tel" name="Teléfono" type="tel" required autocomplete="tel" placeholder="11 1234 5678"></div>
@@ -106,8 +116,10 @@
 </form>
 <div class="ok" id="ok" role="status"><b>¡Gracias! Recibí tus datos.</b><p>Te envío las cotizaciones dentro de las 24 hs. Si querés avanzar más rápido, escribime por WhatsApp.</p><a class="btn o s" id="okwa" href="#" target="_blank" rel="noopener">Continuar por WhatsApp</a></div>
 <iframe name="mailFrame" title="envio" hidden></iframe>
-</div></section>
+</div></div></section>
 </main>
+
+<dialog id="cot" aria-labelledby="cot-t"><button type="button" class="x" data-close aria-label="Cerrar">×</button><h2 id="cot-t">Cotizador On-Line</h2><p>Elegí la compañía con la que querés cotizar.</p><div class="lgrow"><a class="lg" href="https://www.nacion-seguros.com.ar/landing-productores/index.html?wret_pos=81e0e9b6-1447-44dd-a8ba-d77650ba5394" target="_blank" rel="noopener" aria-label="Cotizar con Nación Seguros"><img src="assets/img/nacion-seguros.webp" alt="Nación Seguros" width="232" height="116"></a><a class="lg" href="https://www.rus.com.ar/17557" target="_blank" rel="noopener" aria-label="Cotizar con RUS Río Uruguay Seguros"><img src="assets/img/rus.webp" alt="RUS Río Uruguay Seguros" width="247" height="123"></a></div></dialog>
 
 <footer><div class="w">
 <div class="fg">
