@@ -37,7 +37,7 @@ var st=document.getElementById('stage'),sl=[].slice.call(tr.children),n=sl.lengt
 cur=0,dx=0,drag=false,moved=false,sx=0,cw=250,step=278,prev=sl.map(function(_,i){return i}),
 playing=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),hover=false,seen=true,timer=null,DELAY=4500;
 function off(i){var o=((i-cur)%n+n)%n;return o>n/2?o-n:o}
-function size(){var W=tr.clientWidth,sm=W<640;cw=sm?W*.60:Math.min(300,W*.31);step=sm?cw*.68:cw+26;
+function size(){var W=tr.clientWidth,sm=W<640;cw=sm?W*.60:Math.min(320,W*.31);step=sm?cw*.68:cw+26;
   st.style.setProperty('--cw',cw+'px');st.classList.toggle('nar',cw<250);
   sl.forEach(function(s){s.style.height=''});var m=Math.max.apply(null,sl.map(function(s){return s.offsetHeight}));
   sl.forEach(function(s){s.style.height=m+'px'});
@@ -89,4 +89,15 @@ function close(){if(d.close)d.close();else d.removeAttribute('open');document.bo
 [].forEach.call(d.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',close)});
 d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
 d.addEventListener('close',function(){document.body.style.overflow=''});
+})();
+(function(){
+var d=document.getElementById('pedido');if(!d)return;
+function open(){if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}document.body.style.overflow='hidden';d.querySelector('.dbody').scrollTop=0}
+function close(){if(d.close)d.close();else{d.removeAttribute('open');done()}}
+function done(){document.body.style.overflow='';document.getElementById('ok').classList.remove('on')}
+[].forEach.call(document.querySelectorAll('a[href="#cotizar"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
+d.querySelector('[data-close]').addEventListener('click',close);
+d.addEventListener('click',function(e){if(e.target!==d)return;var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
+d.addEventListener('close',done);
+if(location.hash==='#cotizar')open();
 })();
