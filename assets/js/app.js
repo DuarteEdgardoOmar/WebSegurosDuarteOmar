@@ -41,11 +41,11 @@ function size(){var W=tr.clientWidth,sm=W<640;cw=sm?W*.60:Math.min(320,W*.31);st
   st.style.setProperty('--cw',cw+'px');st.classList.toggle('nar',cw<250);
   sl.forEach(function(s){s.style.height=''});var m=Math.max.apply(null,sl.map(function(s){return s.offsetHeight}));
   sl.forEach(function(s){s.style.height=m+'px'});
-  tr.style.height=Math.round(m+74)+'px';sp.forEach(function(x){x.style.height=Math.round(m*1.5)+'px'})}
+  tr.style.height=Math.round(m+90)+'px';sp.forEach(function(x){x.style.height=Math.round(m*1.5)+'px'})}
 function layout(){
   sl.forEach(function(s,i){
     var o=off(i),p=o*step+dx,e=p/step,a=Math.abs(e),k=Math.min(1,a),
-    sc=a<=1?1.14-.28*k:Math.max(.62,.86-.24*(a-1)),y=-18*(1-k),vis=a<=1.35;
+    sc=a<=1?1.14-.28*k:Math.max(.62,.86-.24*(a-1)),y=-24*(1-k),vis=a<=1.35;
     s.classList.toggle('nt',Math.abs(o-prev[i])>2);prev[i]=o;
     s.style.transform='translate3d(calc(-50% + '+p+'px),'+y+'px,0) scale('+sc+')';
     s.style.opacity=vis?1:0;s.style.pointerEvents=vis?'':'none';s.style.zIndex=30-Math.round(a*10);
