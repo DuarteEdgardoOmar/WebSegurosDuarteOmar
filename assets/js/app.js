@@ -1,4 +1,40 @@
 (function(){
+var GR={'Auto':'111,200,255','Moto':'242,193,78','Hogar':'238,244,255','Comercio':'111,200,255','Mascotas':'242,193,78','Accidentes personales':'238,244,255','Otras coberturas':'111,200,255'};
+var dlg=document.getElementById('pedido'),wide=matchMedia('(min-width:820px) and (min-height:540px)');
+// formularios que deben medir lo mismo
+var GROUPS=[['Auto','Moto','Hogar','Comercio'],['Mascotas','Accidentes personales']];
+function show(t){label(t);[].forEach.call(dlg.querySelectorAll('.grp'),function(g){g.hidden=g.dataset.for.split('|').indexOf(t)<0})}
+function fit(){
+  var cards=dlg.querySelector('.cards'),t=document.getElementById('seg').value;
+  dlg.style.zoom='';dlg.style.removeProperty('--z');cards.style.minHeight='';
+  if(!dlg.open||!wide.matches)return;
+  var g=GROUPS.filter(function(x){return x.indexOf(t)>-1})[0];
+  if(g){
+    var h=Math.max.apply(null,g.map(function(n){show(n);return cards.offsetHeight}));
+    show(t);cards.style.minHeight=h+'px';
+  }
+  var z=(innerHeight-20)/(dlg.querySelector('.dbody').scrollHeight+3);
+  if(z<1){z=Math.max(.7,z);dlg.style.zoom=z;dlg.style.setProperty('--z',z)}
+}
+window.fitPedido=fit;window.GR=GR;window.addEventListener('resize',fit);
+function label(t){
+  var veh=t==='Auto'||t==='Moto',otras=t==='Otras coberturas',b=document.getElementById('badge');
+  document.getElementById('t2').textContent='2. Datos '+({Hogar:'de la vivienda',Comercio:'del comercio',Mascotas:'de la mascota','Accidentes personales':'de cobertura'}[t]||'del vehículo');
+  document.getElementById('t3').textContent=(otras?'2':'3')+(veh?'. Cobertura y envío':'. Comentarios y envío');
+  b.hidden=veh||otras;
+  b.textContent=(t==='Accidentes personales'?'Accidentes Personales':t)+(t==='Comercio'?' • Solicitud de cotización rápida':' • Cotización rápida');
+}
+function ui(t){
+  var otras=t==='Otras coberturas';
+  dlg.style.setProperty('--gr',GR[t]);
+  document.getElementById('c2').hidden=otras;
+  dlg.classList.toggle('otras',otras);
+  var c1=document.getElementById('c1'),c3=document.getElementById('c3'),co=document.getElementById('contacto'),send=dlg.querySelector('.send');
+  if(otras){c3.insertBefore(co,document.getElementById('msg').closest('.grp'));dlg.querySelector('.cards').appendChild(send)}
+  else{c1.querySelector('.grp').appendChild(co);c3.appendChild(send)}
+  label(t);
+  fit();
+}
 var f=document.getElementById('qf'),ok=document.getElementById('ok'),wa=document.getElementById('okwa'),tabs=document.querySelectorAll('.tabs button');
 var ys=document.getElementById('anio');
 if(ys){for(var y=new Date().getFullYear()+1;y>=1980;y--){var o=document.createElement('option');o.value=y;o.textContent=y;ys.appendChild(o)}}
@@ -27,6 +63,7 @@ function setTab(t){
   document.getElementById('seg').value=t;
   document.getElementById('subj').value='Nueva cotización de '+t+' (web)';
   syncForm(t);
+  ui(t);
 }
 tabs.forEach(function(b){b.addEventListener('click',function(){ok.classList.remove('on');setTab(b.dataset.t)})});
 document.querySelectorAll('a[data-t]').forEach(function(a){a.addEventListener('click',function(){setTab(a.dataset.t)})});
@@ -100,14 +137,14 @@ var d=document.getElementById('cot');if(!d)return;
 function open(){if(d.showModal)d.showModal();else d.setAttribute('open','');document.body.style.overflow='hidden'}
 function close(){if(d.close)d.close();else d.removeAttribute('open');document.body.style.overflow=''}
 var atm=document.getElementById('lg-atm'),row=document.getElementById('lgrow');
-[].forEach.call(document.querySelectorAll('[data-open="cot"]'),function(b){b.addEventListener('click',function(){atm.hidden=!b.dataset.atm;row.classList.toggle('three',!atm.hidden);open()})});
+[].forEach.call(document.querySelectorAll('[data-open="cot"]'),function(b){b.addEventListener('click',function(){var s=b.parentNode.querySelector('a[data-t]');d.style.setProperty('--gr',GR[s?s.dataset.t:'Auto']);atm.hidden=!b.dataset.atm;row.classList.toggle('three',!atm.hidden);open()})});
 [].forEach.call(d.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',close)});
 d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()});
 d.addEventListener('close',function(){document.body.style.overflow=''});
 })();
 (function(){
 var d=document.getElementById('pedido');if(!d)return;
-function open(){if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}document.body.style.overflow='hidden';d.querySelector('.dbody').scrollTop=0}
+function open(){if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}document.body.style.overflow='hidden';d.querySelector('.dbody').scrollTop=0;window.fitPedido()}
 function close(){if(d.close)d.close();else{d.removeAttribute('open');done()}}
 function done(){document.body.style.overflow='';document.getElementById('ok').classList.remove('on')}
 [].forEach.call(document.querySelectorAll('a[href="#cotizar"]'),function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});

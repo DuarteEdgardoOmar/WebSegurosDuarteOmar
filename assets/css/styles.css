@@ -381,32 +381,106 @@ section h2{text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .steps li::before{top:22px;left:22px}
 }
 
-/* formulario: selectores modernos y opciones compactas */
-#pedido select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;background-color:rgba(255,255,255,.06);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238ad6ff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+/* footer (conserva su disposición) */
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ventanas: misma elevación y luz que la tarjeta activa del carrusel */
+#cot,#pedido{--gr:111,200,255;background:#111317;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(var(--gr),.75);border-radius:20px;box-shadow:0 44px 50px -20px #000,0 18px 30px -12px rgba(0,0,0,.9),0 0 34px -4px rgba(var(--gr),.6),0 0 96px -8px rgba(var(--gr),.5),inset 0 1px 0 rgba(255,255,255,.5)}
+
+/* formulario: base para celular, secciones apiladas con scroll */
+#pedido{width:calc(100vw - 20px);max-width:600px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+#pedido .dbody{padding:22px 14px 16px}
+#pedido h2{font-size:23px;margin:0 0 4px;padding:0 36px}
+#pedido .lead{font-size:14px;line-height:1.4;margin:0 0 16px}
+#pedido .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
+#pedido .tabs button{min-height:36px;padding:0 14px;border-radius:18px;font:500 13.5px/1.2 Inter,sans-serif;background:#1a1d23;border:1px solid #333a45;color:#d7dce4;box-shadow:none}
+#pedido .tabs button[aria-pressed=true]{background:#1e88e5;border-color:#1e88e5;color:#fff}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.card{display:flex;flex-direction:column;gap:14px;min-width:0;padding:20px 16px;background:#161920;border:1px solid #2a2f38;border-radius:16px}
+.card[hidden],.f[hidden],.badge[hidden]{display:none}
+#pedido .card h3{margin:0;font:700 19px/1.3 Manrope,Inter,sans-serif;color:#fff}
+#pedido .f{gap:6px;min-width:0;margin:0;padding:0;border:0}
+#pedido label,#pedido legend{font-size:13px;line-height:1.35;font-weight:500;color:#e3e7ee}
+#pedido legend{padding:0;margin-bottom:6px}
+#pedido input:not([type=radio]):not([type=checkbox]),#pedido select,#pedido textarea{box-sizing:border-box;width:100%;min-width:0;min-height:48px;padding:10px 14px;font-size:16px;border-radius:10px;border:1px solid #333a45;background-color:#1a1e25;color:#f3f4f6}
+#pedido textarea{min-height:110px;resize:vertical}
+#pedido select{-webkit-appearance:none;appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c3c9d2' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 #pedido select:invalid{color:#8b919c}
-#pedido select option{color:#f3f4f6}
-.f[hidden]{display:none}
-.cks.sm{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
-.cks.sm .ck{justify-content:flex-start}
-#pedido .lead{font-size:15px}
+#pedido select option{background:#1a1e25;color:#f3f4f6}
+#pedido input:focus,#pedido select:focus,#pedido textarea:focus{outline:2px solid #2196f3;outline-offset:-1px}
+#pedido .cks{display:flex;flex-wrap:wrap;gap:0 24px}
+#pedido .ck{display:flex;align-items:center;gap:12px;min-height:44px;padding:0;border:0;background:none;box-shadow:none;font-size:15px;font-weight:400;color:#f3f4f6}
+#pedido .ck input{-webkit-appearance:none;appearance:none;flex:none;width:22px;height:22px;margin:0;padding:0;border:1.5px solid #4a5260;border-radius:6px;background:#1a1e25 center/16px no-repeat;cursor:pointer}
+#pedido .ck input[type=radio]{border-radius:50%}
+#pedido .ck input[type=checkbox]:checked{background-color:#1e88e5;border-color:#1e88e5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E")}
+#pedido .ck input[type=radio]:checked{border-color:#2196f3;background-image:radial-gradient(circle,#2196f3 0 6px,transparent 6.5px);background-size:100%}
+#pedido .ck input:focus-visible{outline:2px solid #8ad6ff;outline-offset:2px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;align-items:end}
+.badge{margin:0!important;padding:11px 14px;border-radius:10px;background:#1d2129;font-size:13px!important}
+#pedido .send{width:100%;min-height:48px;margin-top:auto;border-radius:10px;background:#1e88e5;border:0;color:#fff;font-size:15.5px;font-weight:600;box-shadow:none}
+#pedido .send:hover{background:#2b95ee}
 
-/* casillas y radios sin recuadro: solo el control y su texto */
-#pedido .cks{display:flex;flex-wrap:wrap;gap:6px 28px}
-#pedido .ck,#pedido .ck:has(input:checked){background:none;border:0;border-radius:0;padding:6px 0;gap:10px;box-shadow:none;font-size:15px;color:#d7dce4}
-#pedido .ck:has(input:checked){color:#fff}
-#pedido .ck input{width:20px;height:20px;accent-color:#5ab8ee;margin:0}
-#pedido legend{margin-bottom:6px}
-/* campos angostos ajustados a su contenido */
-.frow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px}
-.frow>.f{flex:0 0 auto;min-width:0}
-.frow>.f.grow{flex:1 1 200px}
-.w-anio{width:112px}.w-dom{width:136px}.w-cp{width:124px}.w-m2{width:204px}.w-n4{width:158px}.w-n2{width:108px}.w-tipo{width:150px}
-.w-dom input{text-transform:uppercase;letter-spacing:.04em}
-.w-cp input{text-transform:uppercase}
-.frow select{padding-left:14px;padding-right:38px;background-position:right 12px center}
-@media(max-width:700px){.frow>.f.grow{flex:1 1 100%}.w-m2{width:100%}.frow{gap:14px}}
+#qf>.cards{grid-column:1/-1;width:100%}
+#contacto{display:flex;flex-direction:column;gap:inherit}
+.frow:has(#anio){grid-template-columns:105px minmax(0,1fr)}
+.frow:has(#loc),.frow:has(#locH),.frow:has(#zona),.frow:has(#m2H){grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+#c2 .grp:is([data-for=Auto],[data-for=Moto],[data-for="Accidentes personales"]) .cks{flex-direction:column}
+#c3 .cks{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+#c2 .grp:is([data-for=Comercio],[data-for=Hogar]) .ck:nth-child(n+3){flex-basis:100%}
+#pedido .x{top:18px;right:18px;background:transparent;border-color:transparent;font-size:28px}
 
-.w-tel{width:224px;justify-self:start}
-.w-piso{width:124px}
-.w-n2{width:150px}
-@media(max-width:700px){.w-tel{width:100%}}
+/* PC y tablet: medidas según las capturas de referencia */
+@media(min-width:820px) and (min-height:540px){
+#pedido{width:min(1248px,calc(96vw / var(--z,1)));max-width:none;max-height:calc((100vh - 12px)/var(--z,1));max-height:calc((100dvh - 12px)/var(--z,1))}
+#pedido .dbody{padding:28px 26px}
+#pedido h2{font-size:29px;line-height:36px}
+#pedido .lead{font-size:17px;line-height:22px;margin:4px 0 28px}
+#pedido .tabs{gap:9px;margin-bottom:28px}
+#pedido .tabs button{min-height:37px;font-size:15.5px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
+.card{padding:28px clamp(16px,2.3vw,28px);gap:20px}
+#pedido .card h3{font-size:23px;margin-bottom:4px}
+#pedido label,#pedido legend{font-size:15.5px}
+#pedido input:not([type=radio]):not([type=checkbox]),#pedido select{min-height:46px}
+#pedido .ck{font-size:16px;min-height:40px;gap:14px}
+#pedido .ck input{width:23px;height:23px}
+#pedido textarea{min-height:122px;resize:vertical}
+#pedido .send{margin-top:auto}
+#c2 .grp[data-for=Comercio] .ck,#c2 .grp[data-for=Hogar] .ck{min-height:36px}
+#c2 .grp[data-for="Accidentes personales"] .ck{min-height:27px}
+#c2 .grp[data-for="Accidentes personales"] .ck input{width:17px;height:17px}
+#pedido .tabs{flex-wrap:nowrap}
+#pedido .tabs button{white-space:nowrap}
+#pedido.otras{width:max-content;max-width:calc(96vw / var(--z,1))}
+#pedido.otras #qf,#pedido.otras #ok{contain:inline-size}
+#pedido.otras .cards{grid-template-columns:minmax(0,1fr);gap:16px}
+#pedido.otras .card{padding:0;background:none;border:0;gap:16px}
+#pedido.otras .card h3{display:none}
+#pedido.otras .send{grid-column:1/-1}
+}
+#pedido .lead{max-width:none;margin-left:auto;margin-right:auto;text-align:center}
+#c2 .grp[data-for="Accidentes personales"] .ck input{border-radius:4px}
+#c3 .grp[data-for=ALL] .cks,#contacto .cks{display:flex;flex-wrap:wrap;gap:0 24px}
+#c3 .grp[data-for=Moto] .cks{display:flex;flex-direction:column}
+@media(min-width:820px) and (max-width:1100px) and (min-height:540px){
+#pedido .ck{font-size:14.5px;gap:8px}
+#pedido .frow input{padding-left:10px!important;padding-right:8px!important}
+}
+@media(max-width:819px),(max-height:539px){#pedido .x{background:#111317;border-color:#333a45}}
+@media(min-width:820px) and (max-width:900px) and (min-height:540px){
+#pedido .tabs{gap:6px}
+#pedido .tabs button{padding:0 10px;font-size:14px}
+}
+/* Hogar: vivienda y piso en una fila; m² y condición en otra */
+.frow:has(#vivienda){display:flex}
+.frow:has(#vivienda)>.f:first-child{flex:1}
+.frow:has(#piso)>.f+.f{width:76px}
+.frow:has(#m2H){grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:820px) and (min-height:540px){
+#c2 .grp:is([data-for=Comercio],[data-for=Hogar]) .ck{min-height:30px}
+#c3 .grp[data-for=Moto] .cks{display:grid;grid-template-columns:minmax(0,1fr) auto}
+#c3 .grp[data-for=Moto] .ck:nth-child(2){grid-row:2;grid-column:1/-1}
+#pedido .frow select{padding-left:10px;padding-right:28px;background-position:right 8px center}
+}
+.frow:has(#vivienda){gap:8px}.frow:has(#piso)>.f+.f{width:58px}
+.frow:has(#m2H){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}#pedido #cond{padding-left:8px;padding-right:20px;background-position:right 3px center;font-size:14.5px}
