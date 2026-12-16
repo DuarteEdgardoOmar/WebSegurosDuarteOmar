@@ -1,5 +1,23 @@
 (function(){
 var f=document.getElementById('qf'),ok=document.getElementById('ok'),wa=document.getElementById('okwa'),tabs=document.querySelectorAll('.tabs button');
+var ys=document.getElementById('anio');
+if(ys){for(var y=new Date().getFullYear()+1;y>=1980;y--){var o=document.createElement('option');o.value=y;o.textContent=y;ys.appendChild(o)}}
+function syncForm(t){
+  var vr=f.querySelector('input[name="Medio de contacto"]:checked'),via=vr?vr.value:'WhatsApp';
+  [].forEach.call(f.querySelectorAll('[data-via]'),function(w){
+    var on=w.dataset.via===via;w.hidden=!on;
+    [].forEach.call(w.querySelectorAll('input'),function(i){i.disabled=!on;i.required=on});
+  });
+  var vv=document.getElementById('vivienda'),pw=f.querySelector('[data-dep]'),dep=!!(vv&&!vv.disabled&&vv.value==='Departamento');
+  if(pw){pw.hidden=!dep;var pi=pw.querySelector('input');pi.disabled=!dep;pi.required=dep}
+  var otras=t==='Otras coberturas',m=document.getElementById('msg');
+  m.required=otras;
+  m.placeholder=otras?'Contame qué cobertura estás buscando, con el mayor detalle posible':'Contame lo que necesites o cualquier dato que quieras agregar';
+  document.getElementById('via-l').textContent=otras?'¿Cómo querés que te contacte?':'¿Cómo querés recibir la cotización?';
+  var z=f.querySelector('.grp:not([hidden]) .zk'),d=document.getElementById('dominio'),cero=!!(z&&z.checked);
+  if(d){d.required=!cero;d.placeholder=cero?'No aplica (0 km)':'AB123CD'}
+}
+f.addEventListener('change',function(){syncForm(document.getElementById('seg').value)});
 function setTab(t){
   tabs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});
   f.querySelectorAll('.grp').forEach(function(g){
@@ -8,20 +26,23 @@ function setTab(t){
   });
   document.getElementById('seg').value=t;
   document.getElementById('subj').value='Nueva cotización de '+t+' (web)';
+  syncForm(t);
 }
-tabs.forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.t)})});
+tabs.forEach(function(b){b.addEventListener('click',function(){ok.classList.remove('on');setTab(b.dataset.t)})});
 document.querySelectorAll('a[data-t]').forEach(function(a){a.addEventListener('click',function(){setTab(a.dataset.t)})});
 setTab('Auto');
 f.addEventListener('submit',function(e){
   var fs=f.querySelector('.grp:not([hidden]) [data-cov]');
   if(fs){
     var v=[].map.call(fs.querySelectorAll('.cv:checked'),function(c){return c.value});
-    if(!v.length){e.preventDefault();fs.scrollIntoView({block:'center'});fs.querySelector('legend').textContent='Elegí al menos una cobertura (o "No sé, necesito asesoramiento")';return}
+    if(!v.length){e.preventDefault();fs.scrollIntoView({block:'center'});fs.querySelector('legend').textContent='Elegí al menos una cobertura (o "Necesito asesoramiento")';return}
     fs.querySelector('input[type=hidden]').value=v.join(', ');
   }
+  var og=f.querySelector('.grp:not([hidden]) [data-opts]');
+  if(og){var ov=[].map.call(og.querySelectorAll('.ov:checked'),function(c){return c.value});og.querySelector('input[type=hidden]').value=ov.length?ov.join(', '):'Ninguno'}
   var sg=document.getElementById('seg').value,t=sg==='Otras coberturas'?'Hola Omar, quiero consultar por otras coberturas.':'Hola Omar, quiero cotizar un seguro de '+sg+'.';
   [].forEach.call(f.elements,function(el){
-    if(!el.name||el.disabled||el.name.charAt(0)==='_'||el.name==='Seguro'||!el.value.trim())return;
+    if(!el.name||el.disabled||((el.type==='radio'||el.type==='checkbox')&&!el.checked)||el.name.charAt(0)==='_'||el.name==='Seguro'||!el.value.trim())return;
     t+='\n'+el.name+': '+el.value.trim();
   });
   var url='https://wa.me/5491171158069?text='+encodeURIComponent(t);
@@ -102,4 +123,23 @@ function m(){document.documentElement.style.setProperty('--hh',(hd.offsetHeight+
 function s(){bar.classList.toggle('sc',(window.pageYOffset||0)>8)}
 m();s();window.addEventListener('resize',m);window.addEventListener('scroll',s,{passive:true});window.addEventListener('load',m);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(m);
+})();
+(function(){
+var f=document.getElementById('qf');if(!f)return;
+f.addEventListener('input',function(e){
+  var t=e.target;
+  if(t.hasAttribute('data-num'))t.value=t.value.replace(/\D/g,'');
+  else if(t.hasAttribute('data-dom'))t.value=t.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+  else if(t.hasAttribute('data-alnum'))t.value=t.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+});
+})();
+(function(){
+var f=document.getElementById('qf');if(!f)return;
+f.addEventListener('change',function(e){
+  var t=e.target;if(!t.classList||!t.classList.contains('cv'))return;
+  var fs=t.closest('[data-cov]');if(!fs)return;
+  if(t.value==='Necesito asesoramiento'&&t.checked){[].forEach.call(fs.querySelectorAll('.cv'),function(c){if(c!==t)c.checked=false})}
+  else if(t.checked){var na=fs.querySelector('.cv[value="Necesito asesoramiento"]');if(na)na.checked=false}
+});
+f.addEventListener('input',function(e){if(e.target.hasAttribute&&e.target.hasAttribute('data-tel'))e.target.value=e.target.value.replace(/[^0-9+\-\s()]/g,'')});
 })();
