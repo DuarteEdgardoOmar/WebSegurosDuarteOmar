@@ -513,3 +513,10 @@ header.top .bar .hl h1{font-size:clamp(14px,1.5vw,21px);white-space:normal;text-
 header.top .bar .btn.hwa{display:none}
 .wa{display:grid}
 }
+/* cotizador en pantalla chica: una columna con botones grandes */
+@media(max-width:820px),(pointer:coarse) and (max-height:540px){
+#cot,#cot:has(.three){width:min(480px,calc(100vw - 24px));padding:24px 16px}
+#cot .lgrow{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:12px}
+/* ancho completo; en pantallas bajas se achica para que entren los tres */
+#cot .lg{flex:none;width:min(100%,max(220px,calc((100vh - 240px) * .66)));width:min(100%,max(220px,calc((100dvh - 240px) * .66)))}
+}
